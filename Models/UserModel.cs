@@ -12,3 +12,4 @@ public class UserModel
     [EmailAddress(ErrorMessage = "Invalid email format")]
     public string Email { get; set; }
 }
+// Validation enforced via [Required] and [EmailAddress] attributes
