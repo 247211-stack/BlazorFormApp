@@ -1,0 +1,15 @@
+# BlazorFormApp
+
+A Blazor Server user registration form app with DataAnnotations validation.
+
+## Features
+- User registration form (First Name, Last Name, Email)
+- DataAnnotations validation with EditForm
+- Real-time validation messages
+- Success message on valid submission
+- Glassmorphism dark UI design
+
+## Tech Stack
+- Blazor Server (.NET 10)
+- EditForm + DataAnnotationsValidator
+- Interactive Server Rendering
