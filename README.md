@@ -17,3 +17,7 @@ A Blazor Server user registration form app with DataAnnotations validation.
 
 ## How It Works
 EditForm uses DataAnnotationsValidator to validate the bound model. OnValidSubmit fires only when all fields pass validation rules.
+
+
+## Status
+Project complete - form validation working correctly.
