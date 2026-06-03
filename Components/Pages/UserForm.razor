@@ -1,0 +1,91 @@
+﻿@page "/userform"
+@rendermode InteractiveServer
+
+<style>
+    .form-bg {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #141e30, #243b55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card-glass {
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(15px);
+        padding: 30px;
+        border-radius: 20px;
+        color: white;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: 0px 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .form-control {
+        border-radius: 10px;
+    }
+
+    .btn-custom {
+        background: #0dcaf0;
+        border: none;
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+        .btn-custom:hover {
+            transform: scale(1.05);
+            background: #31d2f2;
+        }
+</style>
+
+<div class="form-bg">
+
+    <div class="card-glass">
+
+        <h2 class="text-center mb-4">User Registration</h2>
+
+        <EditForm Model="@user" OnValidSubmit="SubmitForm">
+            <DataAnnotationsValidator />
+
+            <ValidationSummary class="text-warning" />
+
+            <label>First Name</label>
+            <InputText class="form-control mb-2" @bind-Value="user.FirstName" />
+            <ValidationMessage For="@(() => user.FirstName)" />
+
+            <label>Last Name</label>
+            <InputText class="form-control mb-2" @bind-Value="user.LastName" />
+            <ValidationMessage For="@(() => user.LastName)" />
+
+            <label>Email</label>
+            <InputText class="form-control mb-3" @bind-Value="user.Email" />
+            <ValidationMessage For="@(() => user.Email)" />
+
+            <button type="submit" class="btn-custom">
+                Submit
+            </button>
+        </EditForm>
+
+        @if (successMessage)
+        {
+            <div class="alert alert-success mt-3 text-center">
+                🎉 Form submitted successfully!
+            </div>
+        }
+
+    </div>
+
+</div>
+
+@code {
+    private UserModel user = new UserModel();
+    private bool successMessage = false;
+
+    private void SubmitForm()
+    {
+        successMessage = true;
+        user = new UserModel();
+    }
+}
